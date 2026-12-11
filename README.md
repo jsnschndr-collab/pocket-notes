@@ -18,7 +18,7 @@ A simple, colourful notes app that works offline on an Android phone and a Windo
 | Sync and sign-in | Supabase free plan (Postgres + Auth, email and password) | `src/sync.ts`, `src/supabase.ts` |
 | Printing | `@media print` stylesheet + `window.print()`; PDF fallback with jsPDF and the share sheet | `src/print.ts`, bottom of `src/style.css` |
 | Export | One `.txt` per note in a `.zip` (fflate) | `src/export.ts` |
-| Hosting | GitHub Pages, deployed by GitHub Actions | `.github/workflows/deploy.yml` |
+| Hosting | GitHub Pages, served from the `gh-pages` branch | `npm run deploy` (see below) |
 | Keep-alive | GitHub Actions reads one row every 3 days so Supabase doesn't pause | `.github/workflows/keepalive.yml` |
 
 ### Sync rules
@@ -74,6 +74,6 @@ npm run build      # type-check and build to dist/
 npm run preview    # serve the built app at http://localhost:4173/pocket-notes/
 ```
 
-Deploying is automatic: every push to `main` runs the tests, builds, and publishes to GitHub Pages (`.github/workflows/deploy.yml`). Installed copies pick up the new version the next time they're opened, or right away when the user taps **Update** on the "new version" notice.
+To publish a change, run `npm run deploy`. It runs the tests, builds, and pushes `dist/` to the `gh-pages` branch, which GitHub Pages serves within a minute or two. Installed copies pick up the new version the next time they're opened, or right away when the user taps **Update** on the "new version" notice.
 
 To regenerate the icons after changing `public/logo.svg`: `npm run icons` (the maskable icon was rendered separately as a full-bleed version; see git history).

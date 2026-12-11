@@ -7,7 +7,7 @@ Everything runs on free plans: GitHub (repo, Pages, Actions) and Supabase (datab
 | Live app | https://jsnschndr-collab.github.io/pocket-notes/ |
 | Code | https://github.com/jsnschndr-collab/pocket-notes |
 | Database dashboard | https://supabase.com/dashboard/project/gegpgdcbgxafwpxjgbmm |
-| Deploy and keep-alive runs | GitHub repo > **Actions** tab |
+| Keep-alive runs | GitHub repo > **Actions** tab |
 
 ## If notes stop syncing: resume a paused Supabase project
 
@@ -38,8 +38,8 @@ Supabase's built-in email only reaches members of your Supabase team, so "Send p
 
 ## Redeploy after a change
 
-- **Normal way:** change the code, commit, and push to `main`. The **Deploy to GitHub Pages** workflow tests, builds and publishes it in about two minutes.
-- **Re-run without a change:** GitHub > **Actions** > **Deploy to GitHub Pages** > **Run workflow**.
+- Open PowerShell in the `Pocket Notes` folder and run `npm run deploy`. It tests, builds and publishes the app to the `gh-pages` branch; GitHub Pages serves it within a minute or two.
+- Also commit and push your code changes to `main` so the repo stays up to date.
 - Installed apps get the new version the next time they're opened (or right away if the user taps **Update** on the notice).
 
 ## Sign-up settings (Supabase > Authentication > Sign In / Providers)
