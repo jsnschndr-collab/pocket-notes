@@ -1,0 +1,42 @@
+# Keeps the free Supabase project from pausing.
+#
+# Supabase pauses a free project after about a week with too little activity. Every 3 days this
+# workflow reads the one-row `heartbeat` table through the public REST API, which counts as activity.
+#
+# No secrets needed: it reads the project URL and the publishable key from src/config.ts, the same
+# public values the app itself uses. If you ever change them there, this workflow follows.
+#
+# GitHub turns off scheduled workflows in a repository with no activity for 60 days, so the last
+# step re-enables this workflow each time it runs.
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: '17 9 */3 * *' # 09:17 UTC on every third day of the month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the heartbeat row
+        run: |
+          url=$(grep -oE "SUPABASE_URL = '[^']+'" src/config.ts | cut -d"'" -f2)
+          key=$(grep -oE "SUPABASE_PUBLISHABLE_KEY = '[^']+'" src/config.ts | cut -d"'" -f2)
+          code=$(curl -sS -o body.txt -w '%{http_code}' "$url/rest/v1/heartbeat?select=id" -H "apikey: $key")
+          echo "HTTP $code: $(cat body.txt)"
+          if [ "$code" != "200" ]; then
+            echo "::error::Supabase did not answer. If the project is paused, resume it in the Supabase dashboard (see docs/MAINTENANCE.md)."
+            exit 1
+          fi
+
+      - name: Keep this scheduled workflow enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable keepalive.yml --repo "$GITHUB_REPOSITORY"
