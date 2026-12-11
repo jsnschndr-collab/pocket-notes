@@ -19,7 +19,7 @@ Supabase pauses a free project after about a week with too little activity. The 
 
 The user doesn't need to do anything. Their notes were saved on their devices and will sync once the project is back.
 
-**Keep-alive secrets** live in GitHub > repo **Settings** > **Secrets and variables** > **Actions**: `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. Both are public values (the same ones in `src/config.ts`), so there's nothing sensitive to rotate.
+**The keep-alive has no secrets.** It reads the Supabase URL and publishable key from `src/config.ts` (public values, the same ones the app uses). If you ever move to a new Supabase project, change them there and both the app and the keep-alive follow.
 
 ## Reset the user's password
 

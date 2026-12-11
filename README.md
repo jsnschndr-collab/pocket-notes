@@ -42,7 +42,7 @@ The tests in `tests/sync.test.ts` run two simulated devices against an in-memory
 | Theme colours | top of `src/style.css`; note colours in `src/colors.ts` |
 | Site path (`/pocket-notes/`) | `BASE` in `vite.config.ts` |
 | Database tables, trigger, Row Level Security | `supabase/migrations/` (already applied to the project) |
-| Keep-alive secrets `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | GitHub repo > Settings > Secrets and variables > Actions |
+| Keep-alive settings | none: `keepalive.yml` reads the URL and publishable key from `src/config.ts`, so there are no secrets to manage |
 | Sign-up on/off, email confirmation, password rules | Supabase dashboard > Authentication > Sign In / Providers |
 | Users (add, delete, reset password) | Supabase dashboard > Authentication > Users |
 
