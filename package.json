@@ -1,0 +1,31 @@
+{
+  "name": "pocket-notes",
+  "version": "1.0.0",
+  "description": "Pocket Notes: simple offline notes that sync between Android and Windows",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "icons": "pwa-assets-generator",
+    "test": "vitest run"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.0",
+    "dexie": "^4.4.7",
+    "fflate": "^0.8.4",
+    "jspdf": "^4.2.1"
+  },
+  "devDependencies": {
+    "@vite-pwa/assets-generator": "^2.0.0",
+    "fake-indexeddb": "^6.2.9",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}
